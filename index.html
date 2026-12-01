@@ -37,7 +37,7 @@ h3{font-size:1.15rem;margin:.1rem 0}
 .entry{margin:1.5rem 0 0;padding-top:.3rem}
 .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .3rem}
 .chip{font:.72rem 'Special Elite',monospace;padding:.05rem .5rem;border:1.5px solid currentColor;border-radius:3px;transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.04em}
-.c-acc{color:#1b7a3d}.c-pre{color:var(--blue)}.c-man{color:#8a5a00}.c-idea{color:#9b2c7a}.c-build{color:#0f7080}
+.c-acc{color:#1b7a3d}.c-pre{color:var(--blue)}.c-man{color:#8a5a00}.c-idea,.c-wip{color:#9b2c7a}.c-build,.c-skill{color:#0f7080}
 .venue{font-size:.85rem;color:var(--mut)}
 .gist{margin:.2rem 0 .2rem;min-height:3.2em}
 .notes{display:flex;flex-wrap:wrap;gap:1.2rem 1rem;margin:1rem 0 .4rem}
@@ -47,6 +47,10 @@ h3{font-size:1.15rem;margin:.1rem 0}
 .pin{position:absolute;left:50%;top:-9px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d90,var(--red) 55%,#7a1810);box-shadow:2px 4px 4px rgba(0,0,0,.4);transform:translateY(-30px) scale(1.6);opacity:0;transition:transform .35s ease-in,opacity .15s}
 .note.show .pin{transform:none;opacity:1}
 .y{background:#fff0a0}.p{background:#ffc9d6}.b{background:#c6e5ff}.g{background:#cfeeb9}.o{background:#ffd9a8}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem .4rem;margin:.7rem 0 .2rem}
+.tag{font:.8rem 'Special Elite',monospace;padding:.15rem .6rem;border:1.5px solid var(--ink);border-radius:3px;background:rgba(255,255,255,.55);opacity:0;transform:scale(.7) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tag.show{opacity:1;transform:none}
+.tag.ex{border-style:dashed;color:var(--mut)}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 .btn{display:inline-block;font:.85rem 'Special Elite',monospace;color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:.25rem .8rem;border-radius:3px;background:rgba(255,255,255,.5);transition:transform .15s,background .15s}
 .btn:hover{background:#e8b84a;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
@@ -57,7 +61,7 @@ h3{font-size:1.15rem;margin:.1rem 0}
 .coffee{position:absolute;right:-30px;bottom:-24px;width:120px;height:120px;border-radius:50%;border:7px solid rgba(110,70,30,.25);border-right-color:transparent;transform:rotate(30deg);pointer-events:none}
 footer{text-align:center;color:#f2e8d0;font:.85rem 'Special Elite',monospace;padding:1rem}
 @media (max-width:560px){.sheet{padding:2rem .9rem 1.5rem 3.1rem}.sheet:before{left:8px}.stamp{display:none}.note{max-width:none;flex-basis:100%}.pg{display:none}}
-@media (prefers-reduced-motion:reduce){.sheet,.note,.pin,.stamp{transition:none!important}.page{transform:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.sheet,.note,.pin,.stamp,.tag{transition:none!important}.page{transform:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -116,22 +120,24 @@ const PAGES=[
   g:"Make scientific knowledge (equations, units, validity domains, provenance) a typed object that engines compute over, and keep the LLM outside the trusted base: it proposes, verifiers decide.",
   n:[["Dimensional elimination: 81 candidate laws → 1 (Z3 agrees)","y"],["A naive data step rejected the true law, so a completeness gate","p"],["Refuses 'numerically validated' when uncertainty is missing","g"],["Self-audit: only 2 of 54 prototype edges met its own schema","b"]],l:[["Paper",""]]}
 ]},
-{id:"builds",nav:"Built",title:"Things I built",sub:"Prototypes you can poke at.",entries:[
- {t:"StanceFormer",s:"build",venue:"Built from scratch · Hugging Face Space",
-  g:"A belief-centric transformer: belief memory, evidence evaluator, contradiction detector and a revision gate, injected into the decoder via logit bias. Starts at ~1.35M parameters, scaled to 150M in the paper.",
-  n:[["Chat with it and watch the belief state update","y"],["Explicit, inspectable beliefs instead of hidden ones","b"]],l:[["Open the Space",ME.hf]]},
- {t:"UNKNOWN ATLAS",s:"build",venue:"KIRA prototype",
-  g:"A graph canvas over 8 real archives (NASA Exoplanet, Gaia, NIST CODATA, SDSS and more), 4,400 checksum-pinned records, with a Lean/SymPy/Z3 verification path.",
-  n:[["Real data only, no synthetic observations","g"],["Every claim carries provenance and a status label","y"]],l:[["GitHub",ME.github]]},
- {t:"All the code",s:"build",venue:"github.com/gayatri1085",g:"Projects across RL, vision, LLMs and simulation live here.",n:[],l:[["GitHub",ME.github]]}
+{id:"skills",nav:"Skills",title:"Skills",sub:"What I can do, and where it has already been used.",entries:[
+ {t:"AI, ML & Reinforcement Learning",s:"skill",venue:"Core",g:"Learning systems that decide, adapt and stay safe: my main research thread, from detection to control.",k:["Deep Learning", "Reinforcement Learning", "PPO", "Soft Actor-Critic", "DQN / Double DQN", "Safe & Risk-Sensitive RL", "Reward Design", "Anomaly Detection", "Ensemble Learning", "Transfer Learning", "Hyperparameter Optimization", "Model Validation"],x:[],n:[["PPO: intrusion response", "y"], ["SAC: solar UAV", "g"], ["Shielded RL: ASPO", "b"]],l:[]},
+ {t:"Language Models & Trustworthy AI",s:"skill",venue:"Research focus",g:"Making models that can explain, revise and justify what they believe, and checking where they are biased or unsure.",k:["Transformers", "BERT / GPT", "Hugging Face", "LLM Fine-Tuning", "RAG", "Belief Revision", "Bias & Fairness Analysis", "Explainable AI", "Uncertainty Quantification", "Counterfactual Reasoning", "LLM Evaluation", "Hallucination Analysis"],x:[],n:[["StanceFormer built from scratch", "p"], ["Socioeconomic bias in LLMs (in progress)", "y"]],l:[]},
+ {t:"Applied AI Domains",s:"skill",venue:"Where the methods land",g:"Taking models into security, vision, energy and imaging, with real data and honest evaluation.",k:["Computer Vision", "Medical Image Analysis", "Video Analytics", "Network Intrusion Detection", "Solar PV Performance Analytics", "Time-Series Analysis", "MRI Motion Analysis", "Autonomous Control"],x:["Wearable Biosensors", "Microfluidic Diagnostics", "Urban Robotics"],n:[["Vision: insoles, malocclusion, CCTV", "b"], ["PV characteristics at L&T", "o"], ["Closed-loop MRI rescans", "g"]],l:[]},
+ {t:"Engineering & Research Toolkit",s:"skill",venue:"Everyday tools",g:"The stack I build with, and the habits that make results checkable.",k:["Python", "Java", "JavaScript", "SQL", "PyTorch", "TensorFlow", "Keras", "Flask / FastAPI", "React", "AWS SageMaker & Lambda", "Model Deployment", "EDA & Statistics", "ROC-AUC & Evaluation Metrics", "Ablation Studies", "Benchmark Design", "Reproducibility", "Scientific Writing"],x:[],n:[["10 papers and manuscripts", "y"], ["Every paper states its own limits", "g"]],l:[]}
 ]},
-{id:"lab",nav:"Lab",title:"Under construction",sub:"Ideas on the corkboard. Not done, not hidden.",entries:[
- {t:"An Unbiased LLM: the Adaptive Lens",s:"idea",venue:"Under construction",g:"A lens that sits over a language model and adapts how it reads and answers, so skewed framing and one-sided defaults do not quietly steer the output.",
-  n:[["Adapts to the question instead of one fixed filter","y"],["Aim: fair answers across perspectives","b"]],l:[]},
- {t:"Sanskrit NLP for Ancient Medical Texts",s:"idea",venue:"Under construction",g:"Extracting structured knowledge such as diseases, remedies and ingredients from ancient Sanskrit medical texts, so centuries of clinical observation become searchable.",
-  n:[["Low-resource language, high-value knowledge","g"],["Text to structured medical facts","p"]],l:[]},
- {t:"PCOS Biomarker Detector",s:"idea",venue:"Under construction",g:"Screening for PCOS from saliva biomarkers with machine learning, as a gentler alternative to blood draws and scans.",
-  n:[["Saliva as the signal","o"],["Aim: early, accessible screening","y"]],l:[]},
+{id:"lab",nav:"Lab",title:"Under construction",sub:"Ideas and ventures on the corkboard. Not done, not hidden.",entries:[
+ {t:"Unknown Atlas",s:"wip",venue:"Under construction",g:"A knowledge representation and reasoning system exploring how one underlying concept can exist in multiple forms, connecting those representations through provenance, knowledge graphs and structured reasoning.",n:[["AI & intelligent systems","y"]],l:[]},
+ {t:"AI Socioeconomic Bias Reduction System",s:"wip",venue:"Under construction",g:"A framework to identify and reduce socioeconomic stereotyping in language models, particularly how descriptions of women change based on perceived wealth or social status.",n:[["AI & intelligent systems","y"]],l:[]},
+ {t:"Sanskrit NLP for Ancient Medical Texts",s:"wip",venue:"Under construction",g:"Extracting structured knowledge such as diseases, remedies and ingredients from ancient Sanskrit medical texts, so centuries of clinical observation become searchable.",n:[["AI & intelligent systems","y"]],l:[]},
+ {t:"Dermatological Smart Skin Patch",s:"wip",venue:"Under construction",g:"A wearable skin-monitoring device that tracks dermatological changes using embedded sensors, heading toward continuous monitoring and AI-assisted interpretation of skin-health measurements.",n:[["Healthcare & biomedical technology","g"]],l:[]},
+ {t:"PCOS Biomarker Detection System",s:"wip",venue:"Under construction",g:"An independent diagnostic research concept focused on detecting and monitoring biomarkers associated with PCOS, to support more informative and accessible longitudinal monitoring.",n:[["Healthcare & biomedical technology","g"]],l:[]},
+ {t:"Portable Iron Deficiency Detection Device",s:"wip",venue:"Under construction",g:"A compact, glucometer-inspired diagnostic device that uses a small blood sample and disposable microfluidic cartridges to measure iron-related biomarkers.",n:[["Healthcare & biomedical technology","g"]],l:[]},
+ {t:"NAVIS: AI Adaptive Vision Lens",s:"wip",venue:"Under construction",g:"An intelligent vision-enhancement system designed to work alongside the natural eye lens, exploring adaptive assistance for colour blindness, night blindness, refractive errors and personalised visual preferences.",n:[["Vision technology","b"]],l:[]},
+ {t:"AVERO: AI and Robotics Civic Infrastructure",s:"wip",venue:"Under construction",g:"An autonomous robotics venture for urban infrastructure: intelligent waste management, road cleaning, drainage maintenance, flood response and environmental cleaning systems.",n:[["Robotics & transportation","o"]],l:[]},
+ {t:"DAGÉN: Electric Reverse-Trike Vehicle",s:"wip",venue:"Under construction",g:"A two-person electric reverse-trike concept for an affordable high-performance vehicle category, with emphasis on stability, safety and distinctive engineering.",n:[["Robotics & transportation","o"]],l:[]},
+ {t:"AI-Based Real Estate Land Valuation Platform",s:"wip",venue:"Under construction",g:"An AI land-intelligence platform that forecasts property values over a ten-year horizon using infrastructure development, connectivity, water availability and surrounding economic growth.",n:[["Commercial AI","p"]],l:[]},
+ {t:"Automotive Product Intelligence Platform",s:"wip",venue:"Under construction",g:"An AI platform that analyses vehicle quality, customer complaints, product failures, competitor activity and market trends to help manufacturers make informed product decisions.",n:[["Commercial AI","p"]],l:[]},
  {t:"Next experiments",s:"idea",venue:"Ideas · gist and novelty only",g:"Each follows from a limitation I wrote down in a paper, so the next step is already defined.",
   n:[["KILM: knowledge inside the transformer via edge-type-biased attention","p"],["StanceFormer at 7B+ with per-instance (α, τ) calibration","y"],["CLR on real motion-corrupted k-space, not simulation","b"],["Prove or break ∇μIμν = 0 for general profiles; run all 175 SPARC galaxies","g"],["Adversarial attacker-vs-defender training for AACDS","o"],["Benchmark Reverse Butterfly agent against heuristics","y"]],l:[]}
 ]},
@@ -145,7 +151,7 @@ const PAGES=[
 
 /* ============ ENGINE ============ */
 const $=(s,r=document)=>r.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const STAT={acc:"Accepted",pre:"Preprint",man:"Manuscript",idea:"Idea / role",build:"Built"};
+const STAT={acc:"Accepted",pre:"Preprint",man:"Manuscript",idea:"Idea / role",skill:"Skills",wip:"In progress",build:"Built"};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const main=$('#main');let total=PAGES.length+1,n=1;
 const rot=()=>(Math.random()*6-3).toFixed(1)+'deg';
@@ -160,6 +166,7 @@ main.insertAdjacentHTML('beforeend',`<section class="page cover" id="top"><div c
 PAGES.forEach(p=>{n++;
  const ents=p.entries.map(e=>`<article class="entry"><div class="meta"><span class="chip c-${e.s}">${STAT[e.s]}</span><span class="venue">${esc(e.venue)}</span></div>
  <h3><span class="tw" data-t="${esc(e.t)}"></span></h3><p class="gist"><span class="tw" data-t="${esc(e.g)}"></span></p>
+ ${e.k?`<div class="tags">${e.k.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}${(e.x||[]).map(k=>`<span class="tag ex">${esc(k)}</span>`).join('')}</div>${e.x&&e.x.length?'<p class="sub" style="margin:.3rem 0 0;font-size:.85rem">Dashed tags are areas I am exploring, not yet hands-on.</p>':''}`:''}
  ${e.n.length?`<div class="notes" data-notes='${JSON.stringify(e.n).replace(/'/g,"&#39;")}'></div>`:''}
  ${e.l.filter(x=>x[1]).length?`<div class="links">${e.l.filter(x=>x[1]).map(([a,u])=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${a} ↗</a>`).join('')}</div>`:''}</article>`).join('');
  main.insertAdjacentHTML('beforeend',`<section class="page" id="${p.id}"><div class="sheet"><span class="pg">p. ${n} / ${total}</span><h2><span class="tw" data-t="${p.title}"></span></h2><p class="sub">${p.sub}</p>${ents}</div></section>`);
@@ -181,8 +188,9 @@ async function typeEl(el,sp){
  el.classList.remove('on');
 }
 async function play(root){
- if(RM){root.querySelectorAll('.note').forEach(x=>x.classList.add('show'));return}
+ if(RM){root.querySelectorAll('.note,.tag').forEach(x=>x.classList.add('show'));return}
  for(const el of root.querySelectorAll(':scope > .meta ~ h3 .tw, :scope > .gist .tw, :scope > h2 .tw, :scope > h1 .tw, :scope > p .tw')) await typeEl(el,el.closest('h1,h2,h3')?28:9);
+ for(const tg of root.querySelectorAll('.tag')){tg.classList.add('show');await sleep(45)}
  for(const nt of root.querySelectorAll('.note')){nt.classList.add('show');await sleep(280);await typeEl(nt.querySelector('.nt'),16);}
 }
 const done=new WeakSet();
